@@ -39,6 +39,7 @@ Config.Target    = 'auto'
 --   ifruit  : https://forum.cfx.re/t/mlo-ifruit-store/5322061
 --   jewelry : https://forum.cfx.re/t/mlo-vangelico-jewelry/5282686
 -- Every other heist can be switched off here too (add e.g. fleeca = false).
+-- The heists themselves are configured in config/heists/<heist>.lua.
 Config.EnabledHeists = {
     ifruit  = false,
     jewelry = false,

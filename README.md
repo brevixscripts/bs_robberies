@@ -9,7 +9,7 @@ Tablet driven heist system for FiveM. Players order contracts on an encrypted "d
 ## Features
 
 - **Tablet UI** – Contracts, crew lobby, black market, leaderboard and profile in one custom NUI. Dark and light theme.
-- **8 ready made heists** – Convenience store, ATM (tow rope), car theft, iFruit store, Vangelico jewelry, Fleeca banks, National Bank and container heist. New ones are plain Lua tables in `config/heists.lua`, no code needed.
+- **8 ready made heists** – Convenience store, ATM (tow rope), car theft, iFruit store, Vangelico jewelry, Fleeca banks, National Bank and container heist. Every heist has its own file in `config/heists/`, new ones are plain Lua tables, no code needed.
 - **Step system** – Hack, thermite, drill, lockpick, grinder, loot, keycode, smash, register, spoof, tow, deliver... Steps can be parallel, optional, tool based, alarm triggering, and can open doors and vaults.
 - **4 minigames** – Number grid, PIN cracker, drill and lockpick, plus a haggling minigame. Every minigame is configurable per step and available as an export.
 - **Crew lobbies** – Invite by server ID, ready check, kick, leader controlled payout split, reconnect handling (a player who crashes can rejoin the running heist).
@@ -76,7 +76,8 @@ ensure bs_robberies
 | File | Content |
 |---|---|
 | `config/shared.lua` | General settings, compatibility, progression, lobby, fence prices, profile, leaderboard, minigame defaults |
-| `config/heists.lua` | All heists, locations, steps and rewards |
+| `config/heists/_general.lua` | Field reference, parallel heist limits, cooldown groups, heist buyer locations |
+| `config/heists/<heist>.lua` | One file per heist: display, requirements, rewards, settings, locations and steps |
 | `config/tools.lua` | Black market tools (price, level, durability) |
 | `config/market.lua` | Black market rules, sellable items, couriers, haggle minigame |
 | `config/server.lua` | **Server only.** Webhooks, exploit protection, admin groups |

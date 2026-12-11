@@ -7,6 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/minigames.css">
 </head>
 <body>
 
@@ -52,6 +53,7 @@
                         <div>
                             <h1 data-i18n="contracts_title">Contracts</h1>
                             <p class="sub" data-i18n="contracts_sub">Pick a target.</p>
+                            <div class="head-stats" id="contractStats"></div>
                         </div>
                         <div class="segmented" id="contractFilter">
                             <button class="seg active" data-filter="all" data-i18n="filter_all">All</button>
@@ -149,11 +151,17 @@
 <div id="minigame" class="hidden">
     <div class="mg-card">
         <div class="mg-head">
-            <span class="mg-title" id="mgTitle">HACKING</span>
-            <span class="mg-hint" id="mgHint"></span>
+            <div class="mg-badge" id="mgIcon"></div>
+            <div class="mg-titles">
+                <span class="mg-title" id="mgTitle">HACKING</span>
+                <span class="mg-hint" id="mgHint"></span>
+            </div>
+            <div class="mg-clock" id="mgClock">00.0</div>
         </div>
-        <div class="mg-body" id="mgBody"></div>
         <div class="mg-timer"><div class="mg-timer-fill" id="mgTimer"></div></div>
+        <div class="mg-body" id="mgBody"></div>
+        <div class="mg-foot" id="mgFoot"></div>
+        <div class="mg-result" id="mgResult"><div class="stamp" id="mgStamp"></div></div>
     </div>
 </div>
 

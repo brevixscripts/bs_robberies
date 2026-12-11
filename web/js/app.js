@@ -18,6 +18,8 @@ const I18N = {
     en: {
         brand_sub: 'Dark Web', nav_contracts: 'Contracts', nav_lobby: 'Crew', nav_market: 'Market', nav_ranks: 'Ranks', nav_profile: 'Profile',
         contracts_title: 'Contracts', contracts_sub: 'Pick a target. Higher tiers unlock with reputation.',
+        u_players: 'players', u_officers: 'officers',
+        stat_ready: '{0} available', stat_cooldown: '{0} on cooldown', stat_locked: '{0} locked',
         filter_all: 'All', filter_ready: 'Available', filter_locked: 'Locked',
         lobby_title: 'Crew', lobby_sub: 'Invite your crew by server ID. Everyone has to be ready.',
         market_title: 'Blackmarket', market_sub: 'Daily stock, player offers, couriers. Every hand-over happens in person.',
@@ -97,6 +99,11 @@ const ICONS = {
     send: '<path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/>',
     logout: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>',
     mask: '<path d="M3 8c3-2 15-2 18 0 0 6-3 10-6 10-1.5 0-2-2-3-2s-1.5 2-3 2c-3 0-6-4-6-10z"/><path d="M8 11h2M14 11h2"/>',
+    car: '<path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3H3zM5 11h14"/><circle cx="7.5" cy="19" r="1.5"/><circle cx="16.5" cy="19" r="1.5"/>',
+    gem: '<path d="M6 3h12l3 6-9 12L3 9z"/><path d="M3 9h18M9 3l3 18 3-18"/>',
+    phone: '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+    box: '<path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/>',
+    store: '<path d="M3 9l2-5h14l2 5"/><path d="M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0zM5 13v8h14v-8M10 21v-5h4v5"/>',
     id: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16a3 3 0 0 1 6 0M15 10h3M15 13h3"/>',
     radio: '<circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4M19 5a10 10 0 0 1 0 14M5 19A10 10 0 0 1 5 5"/>',
 };
@@ -107,6 +114,7 @@ const TONES = ['emerald', 'sky', 'violet', 'amber', 'rose', 'orange'];
 const tone = (name) => (name === 'mono' ? '--c:var(--text);--c-rgb:var(--text-rgb);' : `--c:var(--${name});--c-rgb:var(--${name}-rgb);`);
 const TIER_TONE = ['emerald', 'emerald', 'sky', 'violet', 'amber', 'rose'];
 const TIER_ROMAN = ['', 'I', 'II', 'III', 'IV', 'V'];
+const HEIST_ICON = { store: 'store', atm: 'cash', car_theft: 'car', ifruit: 'phone', jewelry: 'gem', fleeca: 'bank', national: 'bank', container: 'box' };
 const GLYPH = { store: '24/7', atm: 'ATM', car_theft: 'CAR', ifruit: 'iF', jewelry: 'VJ', fleeca: 'FLC', national: 'PSB', container: 'POL' };
 
 const state = {
@@ -250,6 +258,13 @@ function heistStatus(h) {
 
 function renderContracts() {
     renderActiveOp();
+    const all = state.data.heists;
+    const nReady = all.filter((h) => heistStatus(h).key === 'ready').length;
+    const nCd = all.filter((h) => !h.locked && h.cooldown > 0).length;
+    const nLocked = all.filter((h) => h.locked).length;
+    $('contractStats').innerHTML = `<span class="hs" style="${tone('emerald')}"><i></i>${esc(t('stat_ready', nReady))}</span>`
+        + (nCd ? `<span class="hs" style="${tone('orange')}"><i></i>${esc(t('stat_cooldown', nCd))}</span>` : '')
+        + (nLocked ? `<span class="hs" style="${tone('mono')}"><i></i>${esc(t('stat_locked', nLocked))}</span>` : '');
     let list = state.data.heists;
     if (state.filter === 'ready') list = list.filter((h) => !h.locked && h.cooldown <= 0);
     if (state.filter === 'locked') list = list.filter((h) => h.locked);
@@ -258,10 +273,12 @@ function renderContracts() {
         const st = heistStatus(h);
         const toneName = TIER_TONE[h.tier] || 'emerald';
         const toolsHave = h.required.filter((r) => r.has).length;
-        return `<div class="contract card-base ${h.locked ? 'locked' : ''}" data-id="${esc(h.id)}" style="${tone(toneName)}">
+        return `<div class="contract card-base ${h.locked ? 'locked' : ''} st-${st.key}" data-id="${esc(h.id)}" style="${tone(toneName)}">
             <div class="cover ${h.image ? 'has-img' : ''}" style="${heistArt(h)}">
                 <span class="tier">${t('tier')} ${TIER_ROMAN[h.tier] || ''}</span>
                 <span class="glyph">${GLYPH[h.id] || ''}</span>
+                <span class="hicon">${ic(HEIST_ICON[h.id] || 'target')}</span>
+                ${h.locked ? `<div class="lock-veil">${ic('lock')}<b>${esc(t('lvl'))} ${h.minLevel}</b></div>` : ''}
             </div>
             <div class="body">
                 <h3>${esc(h.label)}</h3>
@@ -340,7 +357,7 @@ function openDetail(id) {
         </div>${noFree ? `<p class="hint">${ic('clock')}${esc(t('no_free_location'))}</p>` : ''}</div>` : '';
 
     $('drawerCard').innerHTML = `
-        <div class="cover" style="${tone(toneName)}${heistArt(h)}">
+        <div class="cover ${h.image ? 'has-img' : ''}" style="${tone(toneName)}${heistArt(h)}">
             <span class="tier">${t('tier')} ${TIER_ROMAN[h.tier] || ''}</span>
             <button class="icon-btn" id="dClose">${ic('x')}</button>
             <span class="glyph">${GLYPH[h.id] || ''}</span>
@@ -351,11 +368,11 @@ function openDetail(id) {
                 <p class="muted" style="line-height:1.55;margin-top:4px">${esc(h.description)}</p>
                 <div style="margin-top:10px"><span class="tag" style="${tone(st.toneName)}">${ic(st.icon)}${esc(st.text)}</span></div>
             </div>
-            <div class="stats">
-                <div class="stat tone" style="${tone('violet')}"><span>${ic('star')}${esc(t('min_level'))}</span><b>${h.minLevel}</b></div>
-                <div class="stat tone" style="${tone('sky')}"><span>${ic('users')}${esc(t('crew'))}</span><b>${h.minPlayers}-${h.maxPlayers}</b></div>
-                <div class="stat tone" style="${tone(h.policeOk ? 'emerald' : 'rose')}"><span>${ic('shield')}${esc(t('police'))}</span><b>${h.police}+</b></div>
-                <div class="stat tone" style="${tone('amber')}"><span>${ic('trophy')}${esc(t('reward_xp'))}</span><b>${fmt(h.xp)}</b></div>
+            <div class="stats dstats">
+                <div class="dstat" style="${tone('violet')}"><i>${ic('star')}</i><div><span>${esc(t('min_level'))}</span><b>${esc(t('lvl'))} ${h.minLevel}</b></div></div>
+                <div class="dstat" style="${tone('sky')}"><i>${ic('users')}</i><div><span>${esc(t('crew'))}</span><b>${h.minPlayers}-${h.maxPlayers} <small>${esc(t('u_players'))}</small></b></div></div>
+                <div class="dstat ${h.policeOk ? '' : 'bad'}" style="${tone(h.policeOk ? 'emerald' : 'rose')}"><i>${ic('shield')}</i><div><span>${esc(t('police'))}</span><b>${h.police}+ <small>${esc(t('u_officers'))}</small></b></div></div>
+                <div class="dstat" style="${tone('amber')}"><i>${ic('trophy')}</i><div><span>${esc(t('reward_xp'))}</span><b>+${fmt(h.xp)} <small>XP</small></b></div></div>
             </div>
             <div><div class="label">${esc(t('required_tools'))}</div><div class="req-list">
                 ${h.required.length ? h.required.map((r) => `<div class="req ${r.has ? 'has' : 'missing'}"><span class="thumb">${imgTag(r.name)}</span>${esc(r.label)}${ic(r.has ? 'check' : 'x')}</div>`).join('') : `<span class="muted">${esc(t('no_tools_needed'))}</span>`}

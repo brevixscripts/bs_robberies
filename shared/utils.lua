@@ -1,5 +1,10 @@
 Utils = {}
 
+-- Remove the heists that are switched off in Config.EnabledHeists (config/shared.lua)
+for id, enabled in pairs(Config.EnabledHeists or {}) do
+    if enabled == false then Config.Heists[id] = nil end
+end
+
 function Utils.LevelFromXP(xp)
     local level = 1
     for l = 2, Config.Progression.MaxLevel do
