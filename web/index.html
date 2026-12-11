@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BS Robberies Tablet</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="tablet" class="hidden">
+    <div class="bezel">
+        <div class="camera"></div>
+        <div class="screen">
+
+            <header class="appbar">
+                <div class="brand">
+                    <div class="brand-mark">BS</div>
+                    <div class="brand-text"><b>BREVIX SCRIPTS</b><span data-i18n="brand_sub">Dark Web</span></div>
+                </div>
+
+                <nav class="nav" id="nav">
+                    <button class="nav-btn active" data-view="contracts"><i data-icon="target"></i><span data-i18n="nav_contracts">Contracts</span></button>
+                    <button class="nav-btn" data-view="lobby"><i data-icon="users"></i><span data-i18n="nav_lobby">Lobby</span><em class="badge-dot" id="lobbyDot"></em></button>
+                    <button class="nav-btn" data-view="market"><i data-icon="bag"></i><span data-i18n="nav_market">Market</span></button>
+                    <button class="nav-btn" data-view="leaderboard"><i data-icon="trophy"></i><span data-i18n="nav_ranks">Ranks</span></button>
+                    <button class="nav-btn" data-view="profile"><i data-icon="user"></i><span data-i18n="nav_profile">Profile</span></button>
+                </nav>
+
+                <div class="appbar-right">
+                    <div class="wallet">
+                        <div class="pill coin" title="Crypto"><i data-icon="coin"></i><b id="tbGcoin">0</b></div>
+                        <div class="pill cash" title="Bank"><i data-icon="bank"></i><b id="tbMoney">$0</b></div>
+                    </div>
+                    <button class="me-chip" id="meChip" data-view-link="profile">
+                        <span class="avatar-slot" id="tbAvatar"></span>
+                        <span class="me-text"><b id="tbAlias">—</b><small id="tbLevel">LVL 1</small></span>
+                    </button>
+                    <button class="icon-btn" id="themeBtn" title="Theme"><i data-icon="moon"></i></button>
+                    <button class="icon-btn danger" id="closeBtn" title="ESC"><i data-icon="x"></i></button>
+                </div>
+            </header>
+
+            <div class="xpline"><div class="xpline-fill" id="tbXp"></div></div>
+
+            <main class="content">
+                <section class="view active" id="view-contracts">
+                    <div id="activeOp"></div>
+                    <div class="view-head">
+                        <div>
+                            <h1 data-i18n="contracts_title">Contracts</h1>
+                            <p class="sub" data-i18n="contracts_sub">Pick a target.</p>
+                        </div>
+                        <div class="segmented" id="contractFilter">
+                            <button class="seg active" data-filter="all" data-i18n="filter_all">All</button>
+                            <button class="seg" data-filter="ready" data-i18n="filter_ready">Available</button>
+                            <button class="seg" data-filter="locked" data-i18n="filter_locked">Locked</button>
+                        </div>
+                    </div>
+                    <div class="grid cards" id="contractGrid"></div>
+                </section>
+
+                <section class="view" id="view-lobby">
+                    <div class="view-head">
+                        <div>
+                            <h1 data-i18n="lobby_title">Crew</h1>
+                            <p class="sub" data-i18n="lobby_sub">Invite your crew.</p>
+                        </div>
+                    </div>
+                    <div id="lobbyBody"></div>
+                </section>
+
+                <section class="view" id="view-market">
+                    <div class="view-head">
+                        <div>
+                            <h1 data-i18n="market_title">Blackmarket</h1>
+                            <p class="sub" data-i18n="market_sub">Tools and fencing.</p>
+                        </div>
+                        <div class="head-tools">
+                            <label class="search"><i data-icon="search"></i><input id="marketSearch" type="text" data-i18n-ph="search"></label>
+                            <div class="segmented" id="marketTabs">
+                                <button class="seg active" data-tab="buy" data-i18n="buy">Buy</button>
+                                <button class="seg" data-tab="sell" data-i18n="sell">Sell</button>
+                                <button class="seg" data-tab="tasks"><span data-i18n="my_tasks">Tasks</span><em class="seg-count" id="taskCount"></em></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="marketGrid"></div>
+                </section>
+
+                <section class="view" id="view-leaderboard">
+                    <div class="view-head">
+                        <div>
+                            <h1 data-i18n="ranks_title">Most Wanted</h1>
+                            <p class="sub" data-i18n="ranks_sub">Top criminals.</p>
+                        </div>
+                    </div>
+                    <div id="boardBody"></div>
+                </section>
+
+                <section class="view" id="view-profile">
+                    <div class="view-head">
+                        <div>
+                            <h1 data-i18n="profile_title">Profile</h1>
+                            <p class="sub" data-i18n="profile_sub">Your record.</p>
+                        </div>
+                    </div>
+                    <div id="profileBody"></div>
+                </section>
+            </main>
+
+            <div class="drawer-wrap hidden" id="drawer">
+                <aside class="drawer" id="drawerCard"></aside>
+            </div>
+
+            <div class="dialog-wrap hidden" id="dialog">
+                <div class="dialog" id="dialogCard"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="admin" class="hidden">
+    <div class="adm-window">
+        <header class="adm-head">
+            <div class="brand"><div class="brand-mark">BS</div><div class="brand-text"><b>BREVIX SCRIPTS</b><span>Robberies · Admin</span></div></div>
+            <nav class="segmented" id="admTabs"></nav>
+            <button class="icon-btn danger" id="admClose" title="ESC"><i data-icon="x"></i></button>
+        </header>
+        <main class="adm-body" id="admBody"></main>
+        <div class="dialog-wrap hidden" id="admDialog"><div class="dialog" id="admDialogCard"></div></div>
+    </div>
+</div>
+
+<div id="offer" class="hidden">
+    <div class="offer-card" id="offerCard"></div>
+</div>
+
+<div id="hud" class="hidden">
+    <div class="hud-head"><span class="pulse"></span><b id="hudTitle"></b></div>
+    <div class="hud-sub" id="hudSub"></div>
+    <ul id="hudSteps"></ul>
+</div>
+
+<div id="resultToast" class="hidden"></div>
+
+<div id="minigame" class="hidden">
+    <div class="mg-card">
+        <div class="mg-head">
+            <span class="mg-title" id="mgTitle">HACKING</span>
+            <span class="mg-hint" id="mgHint"></span>
+        </div>
+        <div class="mg-body" id="mgBody"></div>
+        <div class="mg-timer"><div class="mg-timer-fill" id="mgTimer"></div></div>
+    </div>
+</div>
+
+<script src="js/minigames.js"></script>
+<script src="js/app.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>
