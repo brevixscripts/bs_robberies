@@ -1,5 +1,7 @@
 # BS Robberies
 
+![BS Robberies](preview.png)
+
 **Author:** Brevix Scripts
 **Version:** 2.0.0
 **Discord:** [discord.gg/vKarEkmfXD](https://discord.gg/vKarEkmfXD)
